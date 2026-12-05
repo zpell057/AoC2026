@@ -1,5 +1,5 @@
 # My ugliest submission to date. SO glad it worked first try bcz I did not want to work in this
-# We'll see how star 2 punishes me for that...
+# We'll see how star 2 punishes me for that
 def A(orig, arg,arg3):
     if(orig == 0):
         return int(arg)
