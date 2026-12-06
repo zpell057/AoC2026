@@ -1,0 +1,54 @@
+-- Available at https://hcsimulator.com/zpell057/AoC2026Day1Star1
+on mouseUp
+put card field "input" into inputVar
+sort lines of inputVar numeric
+
+put 0 into ctr
+put 0 into first
+put 0 into firstFreq
+put 0 into second
+put 0 into secondFreq
+put 0 into third
+put 0 into thirdFreq
+
+
+put 0 into prevLine
+repeat with i = 1 to the number of lines of inputVar
+put line i of inputVar into currLine
+
+if prevLine <> currLine then
+if ctr > firstFreq then
+put second into third
+put secondFreq into thirdFreq
+put first into second
+put firstFreq into secondFreq
+put ctr into firstFreq
+put prevLine into first
+else if ctr > secondFreq then
+put second into third
+put secondFreq into thirdFreq
+put ctr into secondFreq
+put prevLine into second
+else if ctr > thirdFreq then
+put ctr into thirdFreq
+put prevLine into third
+end if
+put 0 into ctr
+end if
+add 1 to ctr
+put currLine into prevLine
+
+end repeat
+
+put 1 into total
+multiply total by first
+multiply total by second
+multiply total by third
+
+-- answer first
+-- answer second
+-- answer third
+
+answer total
+
+end mouseUp
